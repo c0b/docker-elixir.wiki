@@ -5,10 +5,10 @@ since `erlang:19.2` images the tk libraries dependencies were added, hence runni
 while it depends which client X window is used, the actual way of how it works might be different:
 
 ### docker engine running on Linux local
-mount bind the `~/.Xauthority`
+mount bind the `~/.Xauthority`, like `docker run -it --rm -v ~/.Xauthority:/root/.Xauthority elixir`
 
 ### docker engine running on Linux remote, X over ssh
-need both `~/.Xauthority` and DISPLAY, `ssh -XY`, and docker run with `--network=host`
+in many cases, if the localhost is not running Linux (like the Mac / Windows), the docker engine is running on remote Linux server (could be really remote, or in a virtual machine), need ssh with X forwarding, mount binding the `~/.Xauthority`, and set proper DISPLAY, and docker run with `--network=host`
 
 ```console
 $ docker run -it --rm -v ~/.Xauthority:/root/.Xauthority -e DISPLAY=$DISPLAY --network host elixir
@@ -17,3 +17,5 @@ Erlang/OTP 19 [erts-8.2] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:
 Interactive Elixir (1.4.0) - press Ctrl+C to exit (type h() ENTER for help)
 iex(1)> :observer.start
 ```
+
+![observer with elixir:1.4](https://cloud.githubusercontent.com/assets/14798161/21749544/56e50f60-d555-11e6-80ed-0bb2f577d2c8.png)
