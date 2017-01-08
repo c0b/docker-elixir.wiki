@@ -7,5 +7,13 @@ while it depends which client X window is used, the actual way of how it works m
 ### docker engine running on Linux local
 mount bind the `~/.Xauthority`
 
-### docker engine running on Linux remote
+### docker engine running on Linux remote, X over ssh
+need both `~/.Xauthority` and DISPLAY, `ssh -XY`, and docker run with `--network=host`
 
+```console
+$ docker run -it --rm -v ~/.Xauthority:/root/.Xauthority -e DISPLAY=$DISPLAY --network host elixir
+Erlang/OTP 19 [erts-8.2] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:10] [hipe] [kernel-poll:false]
+
+Interactive Elixir (1.4.0) - press Ctrl+C to exit (type h() ENTER for help)
+iex(1)> :observer.start
+```
