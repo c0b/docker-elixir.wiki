@@ -19,3 +19,9 @@ iex(1)> :observer.start
 ```
 
 ![observer with elixir:1.4](https://cloud.githubusercontent.com/assets/14798161/21749544/56e50f60-d555-11e6-80ed-0bb2f577d2c8.png)
+
+explanations why all these are needed:
+1. `ssh -X` enable X11 forwarding over ssh, run `env` from the X enabled remote shell you may notice the difference is it sets `DISPLAY` to enable X programs running on remote host, but drawing over X Server, here the `X Server` is usually on localhost, so usually you may see `DISPLAY=localhost:11.0`; the X protocol is the number 11 + base offset 6000, so sshd is listening on tcp port 6011 of 127.0.0.1
+2. the `-v ~/.Xauthority:/root/.Xauthority` is needed to mount the Xauthority file as volume, so the X applications (the observer) can talk over the authorized X Server
+3. the `-e DISPLAY=$DISPLAY` is to set DISPLAY as same as on the host
+4. the `--network=host` is also needed here, it let the container use same network as the remote host, because otherwise docker engine will set up a veth pairs and move one into the isolated container, then it becomes unable to talk to `localhost:11.0` over which sshd is listening on remote host only, X forwarding is not enabled into the further isolated container.
