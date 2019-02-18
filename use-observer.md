@@ -1,4 +1,4 @@
-> Note:  for image size and many other considerations, the wx widgets dependencies are only built into the developer friendly version: the default series like `elixir:1.8` `elixir:1.7`;  don't expect observer to work in slim or alpine series.
+> Note:  for image size and many other considerations, the wx widgets dependencies are only built into the developer friendly version: the default series like `elixir:1.8` `elixir:1.7`;  [don't expect observer to work in slim or alpine series](https://github.com/c0b/docker-elixir/issues/106).
 
 ## examples of using observer
 
