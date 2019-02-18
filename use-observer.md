@@ -1,3 +1,5 @@
+> Note:  for image size and many other considerations, the wx widgets dependencies are only built into the developer friendly version: the default series like `elixir:1.8` `elixir:1.7`;  don't expect observer to work in slim or alpine series.
+
 ## examples of using observer
 
 since `erlang:19.2` images the tk libraries dependencies were added, hence running observer from the container is now possible; `elixir:1.4` is based on erlang19 images and released after `erlang:19.2`, so it has the same ability to run any erlang / elixir tk based apps, the most prominent one is the Erlang observer
